@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 558" width="1020" height="558" role="img" aria-label="GM VM Layered System Architecture (linux/amd64 & linux/arm64)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 558" width="1020" height="558" role="img" aria-label="GM VM Layered System Architecture (linux/amd64 &amp; linux/arm64)">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
@@ -27,14 +27,14 @@
     .lbl { font-size: 11px; font-weight: 600; fill: #475569; }
   </style>
 
-  <text x="28" y="34" class="h1">GM VM Layered System Architecture (linux/amd64 & linux/arm64)</text>
+  <text x="28" y="34" class="h1">GM VM Layered System Architecture (linux/amd64 &amp; linux/arm64)</text>
   <text x="28" y="54" class="sub">Four decoupled layers from Visual UI to Native Linux Virtualization — zero CGO, zero Docker</text>
 
   <rect x="28" y="70" width="964" height="110" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
   <text x="42" y="90" class="lbl" fill="#2563eb">1. Presentation Layer (GMSSH Web Workspace)</text>
   <rect x="42" y="98" width="298" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="42" y="98" width="298" height="4" rx="2" fill="#2563eb"/>
-  <text x="56" y="124" class="box-t">Instances & Wizard</text>
+  <text x="56" y="124" class="box-t">Instances &amp; Wizard</text>
   <text x="56" y="146" class="box-s">List / Card views + Batch Ops</text>
   <text x="56" y="165" class="box-s">3-Step Provisioning Wizard</text>
   <rect x="360" y="98" width="298" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
@@ -44,7 +44,7 @@
   <text x="374" y="165" class="box-s">Disk QoS / Resize / Rescue</text>
   <rect x="678" y="98" width="300" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="678" y="98" width="300" height="4" rx="2" fill="#2563eb"/>
-  <text x="692" y="124" class="box-t">noVNC & Networks</text>
+  <text x="692" y="124" class="box-t">noVNC &amp; Networks</text>
   <text x="692" y="146" class="box-s">Loopback VNC Console</text>
   <text x="692" y="165" class="box-s">Port Forward / Bridge / IPAM</text>
 
@@ -59,19 +59,19 @@
   <text x="56" y="299" class="box-s">Async Task Scheduler</text>
   <rect x="360" y="232" width="298" height="70" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="360" y="232" width="298" height="4" rx="2" fill="#4f46e5"/>
-  <text x="374" y="258" class="box-t">libvirt XML & Driver</text>
+  <text x="374" y="258" class="box-t">libvirt XML &amp; Driver</text>
   <text x="374" y="280" class="box-s">go-libvirt Unix RPC</text>
   <text x="374" y="299" class="box-s">amd64 / arm64 Profiles</text>
   <rect x="678" y="232" width="300" height="70" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="678" y="232" width="300" height="4" rx="2" fill="#4f46e5"/>
   <text x="692" y="258" class="box-t">Embedded SQLite</text>
-  <text x="692" y="280" class="box-s">Metadata, IPAM & Rules</text>
+  <text x="692" y="280" class="box-s">Metadata, IPAM &amp; Rules</text>
   <text x="692" y="299" class="box-s">Full Audit Trail</text>
 
   <line x1="510" y1="314" x2="510" y2="332" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amber)"/>
 
   <rect x="28" y="336" width="964" height="72" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
-  <text x="44" y="356" class="lbl" fill="#b45309">3. Security & Anti-Lockout Guard Layer</text>
+  <text x="44" y="356" class="lbl" fill="#b45309">3. Security &amp; Anti-Lockout Guard Layer</text>
   <text x="44" y="377" class="box-s" fill="#78350f">SSH-22 DNAT Block  ·  Host Subnet Overlap Check  ·  Management Uplink High-Risk Gate</text>
   <text x="44" y="396" class="box-s" fill="#78350f">QCOW2 / VMDK Fail-Closed Scan  ·  Download SSRF Guard  ·  Sensitive System Path Allowlist</text>
 
@@ -81,7 +81,7 @@
   <text x="42" y="450" class="lbl" fill="#047857">4. Native Linux Host Layer</text>
   <rect x="42" y="458" width="298" height="70" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="42" y="458" width="298" height="4" rx="2" fill="#059669"/>
-  <text x="56" y="484" class="box-t">KVM & QEMU</text>
+  <text x="56" y="484" class="box-t">KVM &amp; QEMU</text>
   <text x="56" y="506" class="box-s">libvirtd + /dev/kvm</text>
   <text x="56" y="525" class="box-s">OVMF / AAVMF / swtpm</text>
   <rect x="360" y="458" width="298" height="70" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
@@ -91,8 +91,8 @@
   <text x="374" y="525" class="box-s">Linux Bridge / OVS / VLAN</text>
   <rect x="678" y="458" width="300" height="70" rx="10" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
   <rect x="678" y="458" width="300" height="4" rx="2" fill="#059669"/>
-  <text x="692" y="484" class="box-t">Storage & Isolation</text>
-  <text x="692" y="506" class="box-s">Multi-Pool QCOW2 & ISO</text>
+  <text x="692" y="484" class="box-t">Storage &amp; Isolation</text>
+  <text x="692" y="506" class="box-s">Multi-Pool QCOW2 &amp; ISO</text>
   <text x="692" y="525" class="box-s">AppArmor + VirtioFS</text>
 
 </svg>
