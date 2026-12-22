@@ -1,0 +1,32 @@
+name: Bug Report / 问题反馈
+description: Report a bug in GM VM / 反馈虚拟机管理器使用中的异常或缺陷
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GM VM Version & Host Arch / 版本与宿主机架构
+      placeholder: "v1.0.0 · Ubuntu 24.04 x86_64 (or arm64)"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      placeholder: "1. Go to ...\n2. Click ...\n3. Observe ..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际现象
+      placeholder: "Expected:\nActual:"
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Preflight Output (Sanitized) / 脱敏后的预检信息
+      description: "Paste sanitized output of `./app/bin/main vm-preflight` (remove any public IP or credentials)."
+      render: json

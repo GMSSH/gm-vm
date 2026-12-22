@@ -1,0 +1,19 @@
+name: Feature Request / 功能建议
+description: Propose a new feature or workflow improvement / 提交新功能或体验改进建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case & Problem / 使用场景与痛点
+      placeholder: "Describe what workflow you are trying to solve..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution / 期望方案
+      placeholder: "Describe the ideal UI or CLI behavior..."
+    validations:
+      required: true

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 288" width="1020" height="288" role="img" aria-label="Zero-Lockout Networking & Port Forwarding Paths">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0.5" y="0.5" width="1019" height="287" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .h1 { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .box-t { font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .box-s { font-size: 11.5px; fill: #475569; }
+    .chip { font-size: 10.5px; font-weight: 600; }
+    .lbl { font-size: 11px; font-weight: 600; fill: #475569; }
+  </style>
+
+  <text x="28" y="34" class="h1">Zero-Lockout Networking & Port Forwarding Paths</text>
+  <text x="28" y="54" class="sub">Tiered safety model protects cloud SSH access while supporting single/range DNAT, native idle bridges, and OVS/VLAN</text>
+  <rect x="28" y="76" width="306" height="142" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="28" y="76" width="306" height="4" rx="2" fill="#059669"/>
+  <text x="42" y="102" class="box-t">Path A: Default NAT + Port Forward</text>
+  <rect x="224" y="88" width="100" height="19" rx="9.5" fill="#059669" fill-opacity="0.12"/>
+  <text x="274.0" y="101" text-anchor="middle" class="chip" fill="#059669">SAFE DEFAULT</text>
+  <text x="42" y="122" class="box-s">Recommended for single-IP Cloud VPS</text>
+  <text x="42" y="140" class="box-s">Single port (2202->22) & range (28100-28102)</text>
+  <text x="42" y="158" class="box-s">Live overlap check + SSH port 22 block</text>
+  <text x="42" y="176" class="box-s">Host NIC untouched — zero disconnect risk</text>
+  <rect x="356" y="76" width="306" height="142" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="356" y="76" width="306" height="4" rx="2" fill="#2563eb"/>
+  <text x="370" y="102" class="box-t">Path B: Idle Secondary NIC Bridge</text>
+  <rect x="552" y="88" width="100" height="19" rx="9.5" fill="#2563eb" fill-opacity="0.12"/>
+  <text x="602.0" y="101" text-anchor="middle" class="chip" fill="#2563eb">1-CLICK SAFE</text>
+  <text x="370" y="122" class="box-s">Auto-detects non-default-route physical NIC</text>
+  <text x="370" y="140" class="box-s">1-click native Linux Bridge or OVS creation</text>
+  <text x="370" y="158" class="box-s">Persistent across reboot + IPAM support</text>
+  <text x="370" y="176" class="box-s">Zero impact on host management SSH</text>
+  <rect x="684" y="76" width="308" height="142" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="684" y="76" width="308" height="4" rx="2" fill="#d97706"/>
+  <text x="698" y="102" class="box-t">Path C: Management Uplink Bridge</text>
+  <rect x="868" y="88" width="114" height="19" rx="9.5" fill="#d97706" fill-opacity="0.12"/>
+  <text x="925.0" y="101" text-anchor="middle" class="chip" fill="#d97706">HIGH-RISK GATE</text>
+  <text x="698" y="122" class="box-s">Detects default-route management NIC</text>
+  <text x="698" y="140" class="box-s">Blocks unattended execution automatically</text>
+  <text x="698" y="158" class="box-s">Requires explicit multi-IP & IPMI ack</text>
+  <text x="698" y="176" class="box-s">Guided 90-second auto-rollback workflow</text>
+  <rect x="28" y="236" width="964" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="510" y="257" text-anchor="middle" class="box-s" fill="#334155">Bonus Guard: Virtual network creation compares CIDR against every active host NIC and rejects overlapping subnets before route hijacking can occur.</text>
+
+</svg>

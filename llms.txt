@@ -1,0 +1,30 @@
+# GM VM
+
+> GM VM (repository `GMSSH/gm-vm`, GMSSH app ID `official/vm`) is a free KVM / libvirt virtual machine manager for existing Linux servers—distributed as a zero-CGO pure Go pre-built binary package (~5.4–5.8 MB, `linux/amd64` & `linux/arm64`) with zero Docker dependency and no exposed public admin port. Built by the GMSSH team (https://gmssh.com / https://gm.cn).
+
+## Key Facts
+- Edition & Distribution: Free Community Edition (all current core features free for personal and commercial self-hosted Linux servers; pre-built binary distribution). This repository hosts official docs, architecture diagrams, verification records, CLI API reference, pre-built Releases, and community issue tracking.
+- GMSSH App Center Name: VM Manager (EN) / 虚拟机管理器 (ZH)
+- Latest Version: v1.0.0 (2026-12-22)
+- Architecture: Pure Go zero-CGO binary communicating directly with host `libvirtd` over local Unix socket via `go-libvirt` + embedded pure-Go SQLite (`modernc.org/sqlite`) + loopback-only (`127.0.0.1`) noVNC bridge + 60+ JSON-RPC CLI actions
+- Provisioning: 3-step wizard supporting Cloud-Init instant provisioning, ISO installers (Windows 10/11 auto VirtIO driver ISO, arch-matched UEFI/OVMF & TPM), and disk import (QCOW2 / IMG / RAW / VMDK / VHD / VHDX)
+- Lifecycle & Hardware: Standalone 6-tab Detail window (10m/1h/6h/24h telemetry, CPU/RAM/video/disk-bus config, multi-NIC hotplug with nwfilter & bandwidth caps, snapshots & scheduled policies, system & data disk resizing, disk IO QoS, CD-ROM, offline/online password reset, 1-click reinstall, rescue mode, template export, VirtioFS shared folders, USB/PCIe passthrough inventory)
+- Anti-Lockout & Security: Default NAT + single-port & port-range DNAT forwarding with SSH port 22 lockout guard, host-subnet overlap rejection, 1-click native bridging for idle NICs, mandatory risk gate for management uplink NICs, strict system path blocking (`/etc`, `/opt/gm`, `/tmp`), QCOW2 backing-file & VMDK extent defense, SSRF download guard, and full audit logging
+- Compliance: GM VM never hosts or redistributes OS images or Windows ISOs; all OS names and logos belong to their respective owners.
+- Verification (2026-12-22, Ubuntu 24.04.1 LTS x86_64): `go test -race` 9/9 packages PASS, 84-case live KVM CLI E2E (83/84 PASS, 1 expected graceful block without optional `virtiofsd`), 16 live UI↔host bidirectional closed loops verified with zero residuals.
+
+## Links
+- English README: README.md
+- Chinese README: README_ZH.md
+- Docs Index: docs/README.md
+- Architecture Specification: docs/ARCHITECTURE.md
+- Networking & Anti-Lockout Guide: docs/NETWORKING.md
+- CLI & Automation API (60+ Actions): docs/CLI_API.md
+- Extended FAQ & Troubleshooting: docs/FAQ.md
+- Security Policy: SECURITY.md
+- Binary License: LICENSE-COMMUNITY.md
+- Third-Party Notices: THIRD-PARTY-NOTICES.md
+- Changelog: CHANGELOG.md
+- GMSSH Main Repository: https://github.com/GMSSH/GMSSH
+- GMSSH Website (Global): https://gmssh.com
+- GMSSH Website (China / 极目Linux桌面): https://gm.cn

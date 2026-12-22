@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 300" width="1020" height="300" role="img" aria-label="3-Mode Provisioning & Full Hardware Lifecycle">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+  <rect x="0.5" y="0.5" width="1019" height="299" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .h1 { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .sub { font-size: 12px; fill: #64748b; }
+    .box-t { font-size: 13px; font-weight: 600; fill: #0f172a; }
+    .box-s { font-size: 11.5px; fill: #475569; }
+    .chip { font-size: 10.5px; font-weight: 600; }
+    .lbl { font-size: 11px; font-weight: 600; fill: #475569; }
+  </style>
+
+  <text x="28" y="34" class="h1">3-Mode Provisioning & Full Hardware Lifecycle</text>
+  <text x="28" y="54" class="sub">From instant Cloud-Init Linux and Windows 11 ISO installs to existing libvirt VM adoption</text>
+  <rect x="28" y="76" width="306" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="28" y="76" width="306" height="4" rx="2" fill="#2563eb"/>
+  <text x="42" y="102" class="box-t">Mode 1: Cloud-Init Instant</text>
+  <rect x="280" y="88" width="44" height="19" rx="9.5" fill="#2563eb" fill-opacity="0.12"/>
+  <text x="302.0" y="101" text-anchor="middle" class="chip" fill="#2563eb">Fast</text>
+  <text x="42" y="122" class="box-s">QCOW2 overlay + ISO9660 seed</text>
+  <text x="42" y="140" class="box-s">Random SHA-512 password / SSH key</text>
+  <text x="42" y="158" class="box-s">Boot & acquire IP in seconds</text>
+  <rect x="356" y="76" width="306" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="356" y="76" width="306" height="4" rx="2" fill="#7c3aed"/>
+  <text x="370" y="102" class="box-t">Mode 2: ISO Installer</text>
+  <rect x="566" y="88" width="86" height="19" rx="9.5" fill="#7c3aed" fill-opacity="0.12"/>
+  <text x="609.0" y="101" text-anchor="middle" class="chip" fill="#7c3aed">Windows/OS</text>
+  <text x="370" y="122" class="box-s">Windows 10/11 auto VirtIO ISO</text>
+  <text x="370" y="140" class="box-s">Arch UEFI (OVMF/AAVMF) + TPM</text>
+  <text x="370" y="158" class="box-s">Built-in noVNC setup console</text>
+  <rect x="684" y="76" width="308" height="120" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="684" y="76" width="308" height="4" rx="2" fill="#059669"/>
+  <text x="698" y="102" class="box-t">Mode 3: Disk & VM Adoption</text>
+  <rect x="882" y="88" width="100" height="19" rx="9.5" fill="#059669" fill-opacity="0.12"/>
+  <text x="932.0" y="101" text-anchor="middle" class="chip" fill="#059669">Zero-Migrate</text>
+  <text x="698" y="122" class="box-s">Import QCOW2/IMG/RAW/VMDK/VHDX</text>
+  <text x="698" y="140" class="box-s">Fail-closed backing-file scan</text>
+  <text x="698" y="158" class="box-s">Auto-adopt existing virsh VMs</text>
+  <line x1="181" y1="196" x2="181" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="510" y1="196" x2="510" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="838" y1="196" x2="838" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="28" y="224" width="964" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="44" y="245" class="lbl" fill="#1d4ed8">Post-Provisioning Lifecycle (Standalone 6-Tab Window)</text>
+  <text x="44" y="267" class="box-s" fill="#1e3a8a">Monitor (10m–24h) · Spec/Video/Bus · Multi-NIC & nwfilter · Snapshots & Cron Policy · System & Data Disk Resize + IO QoS · Password Reset · 1-Click Reinstall · Rescue ISO · Template Export</text>
+
+</svg>
