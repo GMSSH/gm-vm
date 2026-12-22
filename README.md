@@ -12,7 +12,7 @@
 
 > **Distribution**: **Free Community Edition** — all core VM management features in this release are free to use on personal and commercial self-hosted Linux servers (pre-built binary distribution). This repository hosts official documentation, architecture diagrams, verification records, CLI reference, pre-built Releases, and community issue tracking.
 >
-> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Docs Index](./docs/README.md) · [Architecture](./docs/ARCHITECTURE.md) · [Networking & Anti-Lockout](./docs/NETWORKING.md) · [CLI API](./docs/CLI_API.md) · [FAQ](./docs/FAQ.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-vm/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-22*
+> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Docs Index](./docs/README.md) · [Architecture](./docs/ARCHITECTURE.md) · [Networking & Anti-Lockout](./docs/NETWORKING.md) · [CLI API](./docs/CLI_API.md) · [Self-Verification](./docs/TESTING.md) · [FAQ](./docs/FAQ.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-vm/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-22*
 
 | Key Facts | Details |
 | :--- | :--- |
@@ -29,9 +29,9 @@
 | Advantage | Why It Matters |
 | :--- | :--- |
 | **Keep Your Existing Linux OS — Zero Wipe, Zero Docker** | Runs directly on your existing Ubuntu / Debian / Rocky / AlmaLinux server alongside Nginx, Docker, or databases. Ships as a single **~5.8 MB zero-CGO pure Go** package (`linux/amd64` & `linux/arm64`) with embedded SQLite—no container stack or heavy hypervisor reinstall required. |
-| **Zero Public Admin Port & Loopback-Only VNC** | Opens **no extra public web port** and requires no separate panel login. Control calls run through [GMSSH](https://gmssh.com) over SSH (port 22), while every QEMU VNC endpoint binds strictly to `127.0.0.1` via authenticated local bridging. |
+| **Zero Standalone Admin Port & Loopback-Only VNC** | Opens **no standalone public web port** on the host and requires no separate panel account. UI and control traffic run over your existing SSH port (`22`) via [GMSSH](https://gmssh.com)'s local bridge, while every QEMU VNC socket binds strictly to `127.0.0.1`. |
 | **Production Anti-Lockout Networking** | Designed for single-IP cloud VPS and multi-NIC bare metal alike: safe default NAT + **single-port & port-range DNAT** with SSH port `22` block and live overlap checks, **host-subnet route overlap defense**, **1-click native bridging for idle NICs**, and a mandatory risk gate for management uplinks. |
-| **10-Second Cloud-Init, Windows 11 VirtIO & Existing VM Adoption** | Spin up Linux VMs in seconds with auto-generated SHA-512 credentials, install Windows 10/11 with auto-mounted VirtIO drivers + arch-matched UEFI/TPM, import QCOW2/IMG/VMDK/VHDX disks safely (fail-closed backing-file scan), or adopt existing `virsh` VMs with zero migration. |
+| **Fast Cloud-Init Provisioning, Windows 11 VirtIO & Existing VM Adoption** | Provision Linux VMs quickly from cached Cloud-Init images with auto-generated SHA-512 credentials, install Windows 10/11 with auto-mounted local `virtio-win.iso` (once cached from Image Library) + arch-matched UEFI/TPM, import QCOW2/IMG/VMDK/VHDX disks safely (fail-closed backing-file scan), or adopt existing `virsh` VMs with zero migration. |
 | **Complete Hardware Control + 60+ Scriptable CLI Actions** | Full standalone 6-tab Detail window (telemetry, video/disk-bus tuning, multi-NIC `nwfilter`, snapshots & cron policies, system & data disk resize + IO QoS, rescue mode, 1-click reinstall, template export) backed by 60+ JSON-RPC CLI commands. |
 
 ### How It Works
@@ -58,7 +58,7 @@
 
 | Area | Implementation |
 | :--- | :--- |
-| **3-Step Provisioning & Multi-OS** | Supports **Cloud-Init instant provisioning** (generated credentials, SSH keys, static IP, autostart), **ISO installer mode** (auto-attaches VirtIO drivers for Windows 10/11, arch-matched UEFI/OVMF & TPM), and **existing disk import** (QCOW2 / IMG / RAW / VMDK / VHD / VHDX). |
+| **3-Step Provisioning & Multi-OS** | Supports **Cloud-Init fast provisioning** (from cached images, with generated credentials, SSH keys, static IP, autostart), **ISO installer mode** (auto-attaches cached local `virtio-win.iso` for Windows 10/11, arch-matched UEFI/OVMF & TPM), and **existing disk import** (QCOW2 / IMG / RAW / VMDK / VHD / VHDX). |
 | **Full Hardware & Lifecycle Control** | Standalone VM Detail window with 6 tabs: live resource charts (`10m`/`1h`/`6h`/`24h`), CPU/RAM/video (`VGA`/`VirtIO`/`Bochs`/`QXL`/`Cirrus`) & disk bus (`VirtIO`/`SATA`/`SCSI`/`IDE`) tuning, multi-NIC hotplug with `nwfilter` anti-spoofing & bandwidth caps, snapshots & scheduled snapshot policies, system & data disk resizing (with Guest Agent online partition expansion), disk IO QoS, CD-ROM mount/eject, offline/online password reset, 1-click OS reinstall (preserving NICs & metadata), rescue mode, template export, VirtioFS shared folders, and USB/PCIe passthrough discovery. |
 | **Built-in noVNC Console** | Browser graphical console bridged strictly from `127.0.0.1` VNC sockets—no public VNC ports exposed—with text paste, hotkey menu (`Ctrl+Alt+Del`, TTY switch, boot key), auto-fit scaling, and instant screenshot capture. |
 | **Anti-Lockout Networking & Port Forwarding** | Safe default NAT + **single-port & port-range DNAT forwarding** with live overlap detection, quick presets, and **SSH port 22 lockout protection**. Includes NAT & isolated virtual networks (blocking subnets that overlap host NICs), IPAM pools, **1-click native bridging for idle NICs**, and a mandatory risk-acknowledgment gate with 90-second auto-rollback guidance if a management uplink NIC is selected. |
@@ -99,9 +99,9 @@
 Download the pre-built archive (`linux-amd64` or `linux-arm64`) from [GitHub Releases](https://github.com/GMSSH/gm-vm/releases) and verify its SHA-256 checksum:
 
 ```bash
-# 1. Download latest release package & verify SHA-256 (replace amd64 with arm64 on ARM servers)
-curl -fLO "https://github.com/GMSSH/gm-vm/releases/latest/download/gmvm-app-linux-amd64-v1.0.0.tar.gz"
-curl -fLO "https://github.com/GMSSH/gm-vm/releases/latest/download/SHA256SUMS.txt"
+# 1. Download v1.0.0 release package & verify SHA-256 (replace amd64 with arm64 on ARM servers)
+curl -fLO "https://github.com/GMSSH/gm-vm/releases/download/v1.0.0/gmvm-app-linux-amd64-v1.0.0.tar.gz"
+curl -fLO "https://github.com/GMSSH/gm-vm/releases/download/v1.0.0/SHA256SUMS.txt"
 sha256sum -c SHA256SUMS.txt --ignore-missing
 
 # 2. Extract and run host KVM/libvirt preflight check (JSON output)
@@ -113,7 +113,7 @@ mkdir -p gmvm && tar -xzf gmvm-app-linux-amd64-v1.0.0.tar.gz -C gmvm
 ./gmvm/app/bin/main vm-portfwd-list
 ```
 
-> → Detailed guides: **[Networking & Anti-Lockout](./docs/NETWORKING.md)** · **[60+ CLI & Automation API Reference](./docs/CLI_API.md)** · **[FAQ & Troubleshooting](./docs/FAQ.md)**
+> → Detailed guides: **[Networking & Anti-Lockout](./docs/NETWORKING.md)** · **[60+ CLI & Automation API Reference](./docs/CLI_API.md)** · **[Self-Verification Guide](./docs/TESTING.md)** · **[FAQ & Troubleshooting](./docs/FAQ.md)**
 
 ---
 
@@ -158,8 +158,8 @@ mkdir -p gmvm && tar -xzf gmvm-app-linux-amd64-v1.0.0.tar.gz -C gmvm
 
 ## 6. FAQ
 
-**What is the licensing and distribution model?**  
-The current **Free Community Edition** includes all core VM management capabilities free for both personal and commercial self-hosted Linux servers, distributed as pre-built binaries with no mandatory account or telemetry. Third-party open-source dependencies are attributed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
+**Why are pre-built binaries distributed here instead of source code?**  
+GM VM is published under the **Free Community Edition** model ([LICENSE](./LICENSE) / [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)): all core VM management features in this release are free to use on personal and commercial self-hosted Linux servers with no mandatory account or telemetry, while the application source code remains proprietary. Every release archive includes `SHA256SUMS.txt`, `LICENSE-COMMUNITY.md`, and complete third-party attributions in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md), and you can verify binary behavior directly on your host with the read-only tests in [docs/TESTING.md](./docs/TESTING.md).
 
 **Does GM VM host or redistribute Ubuntu / Windows ISO images?**  
 No. GM VM **never hosts or redistributes** OS images or Windows ISOs. The Image Library only indexes official upstream repositories and public mirrors. Users downloading Windows or other commercial OS images are responsible for complying with the respective vendor's license terms.
@@ -181,12 +181,13 @@ Yes. Native `linux/arm64` binaries are released alongside `linux/amd64`, with au
 
 - **Go Test Suite**: `go test -race -count=1 ./...` passes across all 9 tested packages (security guards, SSRF/path/QCOW2/VMDK validation, XML builders, anti-lockout networking, and dual-arch tests).
 - **Live KVM E2E & UI Verification**: Verified on Ubuntu 24.04.1 LTS (`x86_64`) across 84 live CLI cases and 16 UI↔host bidirectional closed loops (provisioning, noVNC, snapshots, NICs, disk QoS/resize, CD-ROM, rescue mode, password reset, reinstall, template export, single/range `iptables` DNAT, and external `virsh` state sync) with zero residual artifacts.
+- **Reproducible Host Smoke Tests**: Run read-only preflight, SSH-22 lockout guard, SSRF guard, and system-path guard checks directly against any release binary using **[docs/TESTING.md](./docs/TESTING.md)**.
 
 ---
 
 ## 8. License, Third-Party Notices & Security
 
-- **License**: **Free Community Edition** — free to use on personal and commercial self-hosted servers (pre-built binary distribution; see [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)).
+- **License**: **Free Community Edition** — free to use on personal and commercial self-hosted servers (pre-built binary distribution; see [LICENSE](./LICENSE) and [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)).
 - **Third-Party Open-Source Notices**: All open-source libraries used in GM VM (`go-libvirt` & `libvirtxml` Apache-2.0, `modernc.org/sqlite` / `gorilla/websocket` / `google/uuid` BSD, `noVNC` MPL-2.0, `Vue` / `Naive UI` / `Tailwind CSS` MIT) are attributed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 - **OS Images & Trademarks**: GM VM does not distribute OS images. All operating system names, logos, and trademarks belong to their respective owners and are used strictly for visual identification.
 - **Security Reporting**: See [SECURITY.md](./SECURITY.md) or report vulnerabilities privately via [GitHub Security Advisories](https://github.com/GMSSH/gm-vm/security/advisories).

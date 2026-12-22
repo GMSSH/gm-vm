@@ -1,25 +1,26 @@
 # Third-Party Open-Source Software Notices
 
-GM VM incorporates the following third-party open-source software components. Each component remains licensed under its respective original open-source license.
+GM VM incorporates the following third-party open-source software components. Each component remains licensed under its respective original open-source license. Both this file and `LICENSE-COMMUNITY.md` are bundled inside every pre-built release archive.
 
 ---
 
-## Backend Dependencies (Go — Zero-CGO)
+## Backend Dependencies (Go — Compiled with `CGO_ENABLED=0`)
 
 | Package | Version | License | Upstream |
 | :--- | :--- | :--- | :--- |
 | `github.com/digitalocean/go-libvirt` | `v0.0.0-20261013` | Apache-2.0 | https://github.com/digitalocean/go-libvirt |
 | `libvirt.org/go/libvirtxml` | `v1.12010.0` | Apache-2.0 | https://gitlab.com/libvirt/libvirt-go-xml-module |
 | `modernc.org/sqlite` | `v1.36.1` | BSD-3-Clause | https://gitlab.com/cznic/sqlite |
+| `modernc.org/libc` / `mathutil` / `memory` | `v1.61.13` | BSD-3-Clause | https://gitlab.com/cznic/libc |
 | `github.com/gorilla/websocket` | `v1.5.3` | BSD-2-Clause | https://github.com/gorilla/websocket |
 | `github.com/google/uuid` | `v1.6.0` | BSD-3-Clause | https://github.com/google/uuid |
-| `golang.org/x/crypto` | `v0.48.0` | BSD-3-Clause | https://cs.opensource.google/go/x/crypto |
-| `golang.org/x/sys` | `v0.41.0` | BSD-3-Clause | https://cs.opensource.google/go/x/sys |
-| `golang.org/x/exp` | `v0.0.0-20230315` | BSD-3-Clause | https://cs.opensource.google/go/x/exp |
+| `golang.org/x/crypto` / `sys` / `exp` | `v0.48.0` / `v0.41.0` | BSD-3-Clause | https://cs.opensource.google/go/x/crypto |
 | `github.com/dustin/go-humanize` | `v1.0.1` | MIT | https://github.com/dustin/go-humanize |
 | `github.com/mattn/go-isatty` | `v0.0.20` | MIT | https://github.com/mattn/go-isatty |
+| `github.com/ncruces/go-strftime` | `v0.1.9` | MIT | https://github.com/ncruces/go-strftime |
+| `github.com/remyoudompheng/bigfft` | `v0.0.0-20230129` | BSD-3-Clause | https://github.com/remyoudompheng/bigfft |
 
-> Note: GM VM communicates with `libvirtd` exclusively over the libvirt RPC Unix socket protocol via `go-libvirt` (`CGO_ENABLED=0`) and does **not** link against `libvirt.so` or any GPL/LGPL C library.
+> **Zero-CGO Linkage Note**: GM VM is compiled statically with `CGO_ENABLED=0` and communicates with `libvirtd` exclusively over the libvirt RPC Unix socket protocol via `go-libvirt`. It does **not** link against `libvirt.so` or any GPL/LGPL C shared library.
 
 ---
 
@@ -40,7 +41,11 @@ GM VM incorporates the following third-party open-source software components. Ea
 
 ### MPL-2.0 Source Availability Notice (`@novnc/novnc`)
 
-GM VM bundles the unmodified upstream `@novnc/novnc` client library licensed under the **Mozilla Public License 2.0 (MPL-2.0)**. The complete MPL-2.0 license text is available at https://www.mozilla.org/en-US/MPL/2.0/, and the corresponding source code for `@novnc/novnc` is publicly available at https://github.com/novnc/noVNC.
+GM VM bundles the unmodified upstream `@novnc/novnc` client library licensed under the **Mozilla Public License 2.0 (MPL-2.0)**. The complete MPL-2.0 license text is available at https://www.mozilla.org/en-US/MPL/2.0/, and the corresponding unmodified source code for `@novnc/novnc` is publicly available at https://github.com/novnc/noVNC.
+
+### Apache-2.0 License Reference
+
+Components licensed under the Apache License, Version 2.0 (`go-libvirt`, `libvirtxml`) are distributed unmodified. A copy of the Apache-2.0 license is available at https://www.apache.org/licenses/LICENSE-2.0.
 
 ---
 

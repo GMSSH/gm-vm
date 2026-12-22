@@ -7,7 +7,7 @@
 - GMSSH App Center Name: VM Manager (EN) / 虚拟机管理器 (ZH)
 - Latest Version: v1.0.0 (2026-12-22)
 - Architecture: Pure Go zero-CGO binary communicating directly with host `libvirtd` over local Unix socket via `go-libvirt` + embedded pure-Go SQLite (`modernc.org/sqlite`) + loopback-only (`127.0.0.1`) noVNC bridge + 60+ JSON-RPC CLI actions
-- Provisioning: 3-step wizard supporting Cloud-Init instant provisioning, ISO installers (Windows 10/11 auto VirtIO driver ISO, arch-matched UEFI/OVMF & TPM), and disk import (QCOW2 / IMG / RAW / VMDK / VHD / VHDX)
+- Provisioning: 3-step wizard supporting fast Cloud-Init provisioning (from cached images), ISO installers (Windows 10/11 auto-mounts cached local virtio-win.iso, arch-matched UEFI/OVMF & TPM), and disk import (QCOW2 / IMG / RAW / VMDK / VHD / VHDX)
 - Lifecycle & Hardware: Standalone 6-tab Detail window (10m/1h/6h/24h telemetry, CPU/RAM/video/disk-bus config, multi-NIC hotplug with nwfilter & bandwidth caps, snapshots & scheduled policies, system & data disk resizing, disk IO QoS, CD-ROM, offline/online password reset, 1-click reinstall, rescue mode, template export, VirtioFS shared folders, USB/PCIe passthrough inventory)
 - Anti-Lockout & Security: Default NAT + single-port & port-range DNAT forwarding with SSH port 22 lockout guard, host-subnet overlap rejection, 1-click native bridging for idle NICs, mandatory risk gate for management uplink NICs, strict system path blocking (`/etc`, `/opt/gm`, `/tmp`), QCOW2 backing-file & VMDK extent defense, SSRF download guard, and full audit logging
 - Compliance: GM VM never hosts or redistributes OS images or Windows ISOs; all OS names and logos belong to their respective owners.
@@ -20,8 +20,10 @@
 - Architecture Specification: docs/ARCHITECTURE.md
 - Networking & Anti-Lockout Guide: docs/NETWORKING.md
 - CLI & Automation API (60+ Actions): docs/CLI_API.md
+- Self-Verification & Smoke Tests: docs/TESTING.md
 - Extended FAQ & Troubleshooting: docs/FAQ.md
 - Security Policy: SECURITY.md
+- License: LICENSE
 - Binary License: LICENSE-COMMUNITY.md
 - Third-Party Notices: THIRD-PARTY-NOTICES.md
 - Changelog: CHANGELOG.md

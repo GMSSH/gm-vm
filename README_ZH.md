@@ -12,7 +12,7 @@
 
 > **发布模式**：**免费社区版**（当前版本全量核心功能面向个人与商业自建服务器免费使用，采用预编译安装包分发）。本 GitHub 仓库用于发布官方文档、架构图、功能与安全验证记录、CLI 手册、预编译 Releases 与社区问题反馈。
 >
-> **官方入口**：[极目Linux桌面(GMSSH) 官网](https://gm.cn) · [GMSSH 主仓库](https://github.com/GMSSH/GMSSH) · [文档索引](./docs/README.md) · [系统架构](./docs/ARCHITECTURE.md) · [网络与防失联指南](./docs/NETWORKING.md) · [CLI 与 API](./docs/CLI_API.md) · [常见问题](./docs/FAQ.md) · [更新日志](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-vm/releases) · [安全反馈](./SECURITY.md) · *最近更新：2026-12-22*
+> **官方入口**：[极目Linux桌面(GMSSH) 官网](https://gm.cn) · [GMSSH 主仓库](https://github.com/GMSSH/GMSSH) · [文档索引](./docs/README.md) · [系统架构](./docs/ARCHITECTURE.md) · [网络与防失联指南](./docs/NETWORKING.md) · [CLI 与 API](./docs/CLI_API.md) · [自检与验证指南](./docs/TESTING.md) · [常见问题](./docs/FAQ.md) · [更新日志](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-vm/releases) · [安全反馈](./SECURITY.md) · *最近更新：2026-12-22*
 
 | 关键事实 | 说明 |
 | :--- | :--- |
@@ -29,9 +29,9 @@
 | 核心优势 | 解决的真实痛点 |
 | :--- | :--- |
 | **保留现有 Linux 系统，免重装、免 Docker、仅 ~5.8 MB** | 直接运行在已有业务（Nginx、Docker、数据库）的 Ubuntu / Debian / Rocky / AlmaLinux 宿主机上。纯 Go 零 CGO 单二进制（`linux/amd64` 与 `linux/arm64`）+ 内置 SQLite，无需清空整盘重装专用虚拟化发行版，也无需部署容器底座。 |
-| **零公网管理端口 + VNC 严格回环绑定** | 不额外开放公网 Web 管理端口、免独立账号登录，全程通过 [极目Linux桌面(GMSSH)](https://gm.cn) SSH 通道安全接入；每台虚拟机的 VNC 仅监听 `127.0.0.1`，经本机鉴权桥接直达浏览器 noVNC 控制台。 |
+| **零独立公网管理端口 + VNC 严格回环绑定** | 不在宿主机额外开放公网 Web 管理端口、免独立面板账号，控制流与界面均复用现有 SSH 22 端口经 [极目Linux桌面(GMSSH)](https://gm.cn) 本地安全通道接入；每台虚拟机的 VNC 仅监听 `127.0.0.1`。 |
 | **面向生产与云主机的防失联网络护栏** | 单公网 IP 云服务器开箱即用默认 NAT + **单端口/端口段 DNAT 转发**（实时冲突检测 + 强拦截 SSH 22 端口）；新建虚拟网络自动拦截与宿主机路由重叠的网段；空闲物理网卡支持**原生一键建桥**，选中管理出口网卡强制触发高危门禁与 90 秒自动回滚指引。 |
-| **10 秒秒开 Cloud-Init + Win11 自动挂 VirtIO + 存量无感接管** | 云镜像自动生成随机 SHA-512 凭据与 SSH 公钥秒级启动；Windows 10/11 安装自动挂载 VirtIO 驱动并按架构匹配 UEFI/TPM；导入 QCOW2/IMG/VMDK/VHDX 时强校验拦截外部 backing 逃逸；宿主机已有 `virsh` 虚拟机零迁移直接识别接管。 |
+| **Cloud-Init 快速建机 + Win11 自动挂 VirtIO + 存量无感接管** | 基于本地已缓存云镜像快速初始化（自动生成随机 SHA-512 凭据与 SSH 公钥）；Windows 10/11 安装时自动挂载从镜像库缓存的 `virtio-win.iso` 驱动盘并按架构匹配 UEFI/TPM；导入 QCOW2/IMG/VMDK/VHDX 时强校验拦截外部 backing 逃逸；宿主机已有 `virsh` 虚拟机零迁移直接识别接管。 |
 | **完整硬件生命周期 + 60+ 可编排 JSON-RPC CLI** | 独立 6 页签详情窗口覆盖 10m–24h 监控、显卡/硬盘总线调优、多网卡防欺骗与限速、快照与定时策略、系统盘/数据盘独立扩容与 IO 限速、离线改密、一键重装、救援模式与模板导出，底层全能力均可通过 60+ CLI 命令自动化调用。 |
 
 ### 它是如何工作的
@@ -58,7 +58,7 @@
 
 | 能力维度 | 工程实现 |
 | :--- | :--- |
-| **3 步建机与多系统支持** | 支持 **Cloud-Init 云镜像快速建机**（自动生成登录密码/SSH 公钥/静态 IP/开机自启）、**ISO 光驱安装**（Windows 10/11 自动挂载 VirtIO 驱动盘、按架构匹配 UEFI/OVMF 与 TPM）以及 **现有磁盘导入**（QCOW2 / IMG / RAW / VMDK / VHD / VHDX）。 |
+| **3 步建机与多系统支持** | 支持 **Cloud-Init 云镜像快速建机**（基于已缓存镜像，自动生成登录密码/SSH 公钥/静态 IP/开机自启）、**ISO 光驱安装**（Windows 10/11 自动挂载本地已缓存的 `virtio-win.iso` 驱动盘、按架构匹配 UEFI/OVMF 与 TPM）以及 **现有磁盘导入**（QCOW2 / IMG / RAW / VMDK / VHD / VHDX）。 |
 | **完整硬件与高阶维护** | 支持独立详情窗口 6 大页签：性能监控（10m/1h/6h/24h）、规格/显卡（VGA/VirtIO/Bochs/QXL/Cirrus）/硬盘总线（VirtIO/SATA/SCSI/IDE）修改、多网卡热插拔与防欺骗（nwfilter）限速、快照及定时快照策略、系统盘与数据盘独立扩容（含 Guest Agent 在线扩分区指引）、磁盘 IO QoS 限速、光驱挂载弹出、离线/在线重置密码、一键重装（保留网卡与备注）、救援模式、模板导出、VirtioFS 共享目录与 USB/PCIe 直通设备检测。 |
 | **内置 noVNC 控制台** | 浏览器内直连图形控制台（VNC 仅监听 `127.0.0.1`，经本地安全桥接中转），提供文本输入、组合键（`Ctrl+Alt+Del` / TTY 切换 / 光驱装机快捷键）、自适应窗口与截图能力。 |
 | **防失联网络与端口转发** | 默认采用零断网风险的 NAT + **单端口/端口段 DNAT 转发**（含实时冲突检测、一键预设、SSH 22 端口防锁死拦截）；支持 NAT / 隔离虚拟网络（自动拦截与宿主机路由重叠的网段）、IPAM 地址池；针对物理桥接提供**空闲网卡原生一键建桥**，选中宿主机管理出口网卡时强制触发高危确认门禁与 90 秒自动回滚预案指引。 |
@@ -102,9 +102,9 @@
 从 [GitHub Releases](https://github.com/GMSSH/gm-vm/releases) 下载对应架构的发行包并校验 `SHA256SUMS.txt`：
 
 ```bash
-# 1. 下载最新发行包并核对 SHA-256（ARM64 服务器请替换为 arm64）
-curl -fLO "https://github.com/GMSSH/gm-vm/releases/latest/download/gmvm-app-linux-amd64-v1.0.0.tar.gz"
-curl -fLO "https://github.com/GMSSH/gm-vm/releases/latest/download/SHA256SUMS.txt"
+# 1. 下载 v1.0.0 发行包并核对 SHA-256（ARM64 服务器请替换为 arm64）
+curl -fLO "https://github.com/GMSSH/gm-vm/releases/download/v1.0.0/gmvm-app-linux-amd64-v1.0.0.tar.gz"
+curl -fLO "https://github.com/GMSSH/gm-vm/releases/download/v1.0.0/SHA256SUMS.txt"
 sha256sum -c SHA256SUMS.txt --ignore-missing
 
 # 2. 解压并运行宿主机 KVM/libvirt 环境预检（输出 JSON）
@@ -116,7 +116,7 @@ mkdir -p gmvm && tar -xzf gmvm-app-linux-amd64-v1.0.0.tar.gz -C gmvm
 ./gmvm/app/bin/main vm-portfwd-list
 ```
 
-> → 更多使用手册：**[网络与防失联指南](./docs/NETWORKING.md)** · **[60+ CLI 与自动化 API 手册](./docs/CLI_API.md)** · **[常见问题与排错](./docs/FAQ.md)**
+> → 更多使用手册：**[网络与防失联指南](./docs/NETWORKING.md)** · **[60+ CLI 与自动化 API 手册](./docs/CLI_API.md)** · **[宿主机自检与验证指南](./docs/TESTING.md)** · **[常见问题与排错](./docs/FAQ.md)**
 
 ---
 
@@ -161,14 +161,14 @@ mkdir -p gmvm && tar -xzf gmvm-app-linux-amd64-v1.0.0.tar.gz -C gmvm
 
 ## 6. 常见问题（FAQ）
 
-**GM VM 是免费开源还是免费社区版？**  
-当前发布版本为 **免费社区版（Free Community Edition）**，全量核心功能面向个人与商业自建服务器免费使用，采用预编译安装包分发，无强制登录与商业遥测；全部第三方开源组件遵循原始许可协议并在 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) 中完整归属。
+**为什么这里发布的是预编译发行包而非源码？**  
+GM VM 采用 **免费社区版（Free Community Edition）** 模式发布（详见 [LICENSE](./LICENSE) / [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)）：当前版本全量核心虚拟机管理功能面向个人与商业自建服务器免费使用，无强制登录与商业遥测，应用源码保持闭源维护。每个 Release 压缩包均附带 `SHA256SUMS.txt`、`LICENSE-COMMUNITY.md` 与完整的第三方开源协议归属 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)，你也可以按照 [docs/TESTING.md](./docs/TESTING.md) 在自有宿主机上复现所有只读与安全护栏自检。
 
 **镜像库里的 Ubuntu / Windows 镜像是 GM VM 自己托管的吗？**  
 不是。GM VM **不托管、不二次分发**任何操作系统 ISO 或云镜像文件。镜像库仅提供指向发行版官方源与公开镜像站的下载索引；用户下载并使用 Windows 或其他商业操作系统镜像时，请自行遵守对应厂商的许可协议。
 
 **只有 1 个公网 IP 的云服务器怎么访问虚拟机？**  
-推荐使用默认的 **NAT 共享网络 + 快捷端口转发**（如将宿主机 `2202` 转发至虚拟机 `22`，或将 `28100-28102` 端口段转发给业务服务），无需改动宿主机管理网卡，彻底避免云主机因 MAC 绑定导致的 SSH 失联。
+推荐使用默认的 **NAT 共享网络 + 快捷端口转发**（如将宿主机 `2202` 转发至虚拟机 `22`，或将 `28100-28102` 端口段转发给业务服务），无需改动宿主机管理网卡，避免单公网 IP 云主机因 MAC 绑定导致的 SSH 失联。
 
 **宿主机上之前用 `virsh` 建好的虚拟机能接管吗？**  
 可以。GM VM 直接通过 libvirt API 枚举宿主机全部域，无需迁移磁盘即可在列表中识别与管理已有虚拟机，并支持通过「存储池」发现与纳管外部存储目录。
@@ -184,12 +184,13 @@ mkdir -p gmvm && tar -xzf gmvm-app-linux-amd64-v1.0.0.tar.gz -C gmvm
 
 - **单元测试**：后端 9 个核心 Go 包全部通过 `go test -race -count=1 ./...`（含防失联、路径安全、SSRF、QCOW2/VMDK 校验、XML 构造与双架构测试）。
 - **端到端与真机回归**：在 Ubuntu 24.04.1 LTS KVM 实测宿主机完成 84 项 CLI 链路验证与 16 项真机 UI↔宿主机双向闭环验证（建机/开机/VNC/快照/网卡/数据盘 QoS 与扩容/光驱/救援/改密/重装/导出/单口与端口段 `iptables` 转发/终端外改回传），全部测试对象删清零残留。
+- **可复现宿主机自检**：任意用户均可对照 **[docs/TESTING.md](./docs/TESTING.md)** 在自有服务器上直接对 Release 二进制执行只读预检、SSH 22 拦截、SSRF 防护与敏感路径拦截校验。
 
 ---
 
 ## 8. 许可声明、版权归属与安全反馈
 
-- **软件许可**：**免费社区版**，面向个人与商业自建服务器免费使用（预编译二进制分发，完整条款见 [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)）。
+- **软件许可**：**免费社区版**，面向个人与商业自建服务器免费使用（预编译二进制分发，完整条款见 [LICENSE](./LICENSE) 与 [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)）。
 - **第三方开源组件声明**：本软件使用的第三方开源组件（包括但不限于 `go-libvirt` / `libvirtxml` Apache-2.0、`modernc.org/sqlite` / `gorilla/websocket` / `google/uuid` BSD、`noVNC` MPL-2.0、`Vue` / `Naive UI` / `Tailwind CSS` MIT）完整清单与原许可文本见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
 - **镜像与商标声明**：GM VM 不分发任何操作系统镜像；文中与界面中涉及的操作系统名称、商标及图标均归其各自权利人所有，仅作客机系统识别之用。
 - **安全漏洞反馈**：请查阅 [SECURITY.md](./SECURITY.md) 并通过 [GitHub Security Advisories](https://github.com/GMSSH/gm-vm/security/advisories) 私密反馈。
