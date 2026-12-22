@@ -29,38 +29,38 @@
 
   <text x="28" y="34" class="h1">How GM VM Works — Zero Public Admin Port, Native Host KVM</text>
   <text x="28" y="54" class="sub">Reuses your existing SSH port (22) only — no standalone web panel port, no Docker, no OS wipe</text>
-  <rect x="28" y="76" width="252" height="134" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
-  <rect x="28" y="76" width="252" height="4" rx="2" fill="#2563eb"/>
-  <text x="42" y="102" class="box-t">Browser / GMSSH Client</text>
-  <rect x="214" y="88" width="56" height="20" rx="10" fill="#2563eb" fill-opacity="0.12"/>
-  <text x="242.0" y="101.5" text-anchor="middle" class="chip" fill="#2563eb">Client</text>
-  <text x="42" y="124" class="box-s">Visual VM Workspace &amp; noVNC</text>
+  <rect x="28" y="76" width="236" height="134" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="28" y="76" width="236" height="4" rx="2" fill="#2563eb"/>
+  <text x="42" y="102" class="box-t">GMSSH Client</text>
+  <rect x="200" y="88" width="52" height="20" rx="10" fill="#2563eb" fill-opacity="0.12"/>
+  <text x="226.0" y="101.5" text-anchor="middle" class="chip" fill="#2563eb">Client</text>
+  <text x="42" y="124" class="box-s">Visual VM UI &amp; noVNC</text>
   <text x="42" y="143" class="box-s">No separate panel login</text>
-  <text x="42" y="162" class="box-s">Standalone Detail &amp; Console</text>
-  <line x1="280" y1="143" x2="366" y2="143" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
-  <text x="323" y="131" text-anchor="middle" class="lbl" fill="#2563eb">SSH Tunnel (Port 22)</text>
-  <rect x="372" y="72" width="266" height="142" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" filter="url(#shadow)"/>
-  <rect x="372" y="72" width="266" height="4" rx="2" fill="#2563eb"/>
-  <text x="386" y="98" class="box-t">GM VM (~5.8 MB Go)</text>
-  <rect x="560" y="84" width="68" height="20" rx="10" fill="#2563eb" fill-opacity="0.12"/>
-  <text x="594.0" y="97.5" text-anchor="middle" class="chip" fill="#2563eb">Zero-CGO</text>
-  <text x="386" y="120" class="box-s">Zero-CGO static binary</text>
-  <text x="386" y="139" class="box-s">60+ JSON-RPC CLI actions</text>
-  <text x="386" y="158" class="box-s">Embedded SQLite + Audit</text>
-  <text x="386" y="177" class="box-s">Anti-Lockout Guards</text>
-  <line x1="638" y1="122" x2="734" y2="122" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
-  <text x="686" y="110" text-anchor="middle" class="lbl" fill="#059669">libvirt Unix Socket</text>
-  <line x1="638" y1="168" x2="734" y2="168" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
-  <text x="686" y="186" text-anchor="middle" class="lbl" fill="#7c3aed">VNC 127.0.0.1 Bridge</text>
-  <rect x="740" y="72" width="252" height="142" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
-  <rect x="740" y="72" width="252" height="4" rx="2" fill="#059669"/>
-  <text x="754" y="98" class="box-t">Host Native KVM / libvirt</text>
-  <rect x="926" y="84" width="56" height="20" rx="10" fill="#059669" fill-opacity="0.12"/>
-  <text x="954.0" y="97.5" text-anchor="middle" class="chip" fill="#059669">Native</text>
-  <text x="754" y="120" class="box-s">QEMU/KVM Hardware Accel</text>
-  <text x="754" y="139" class="box-s">Cloud-Init / OVMF / swtpm</text>
-  <text x="754" y="158" class="box-s">NAT / Bridges &amp; iptables</text>
-  <text x="754" y="177" class="box-s">QCOW2 Multi-Pool Storage</text>
+  <text x="42" y="162" class="box-s">Standalone Detail window</text>
+  <line x1="270" y1="143" x2="374" y2="143" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="323" y="131" text-anchor="middle" class="lbl" fill="#2563eb">SSH Tunnel (:22)</text>
+  <rect x="382" y="72" width="246" height="142" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="382" y="72" width="246" height="4" rx="2" fill="#2563eb"/>
+  <text x="396" y="98" class="box-t">GM VM (~5.8 MB)</text>
+  <rect x="550" y="84" width="66" height="20" rx="10" fill="#2563eb" fill-opacity="0.12"/>
+  <text x="583.0" y="97.5" text-anchor="middle" class="chip" fill="#2563eb">Zero-CGO</text>
+  <text x="396" y="120" class="box-s">Zero-CGO static Go binary</text>
+  <text x="396" y="139" class="box-s">60+ JSON-RPC CLI actions</text>
+  <text x="396" y="158" class="box-s">Embedded SQLite + Audit</text>
+  <text x="396" y="177" class="box-s">Anti-Lockout Guards</text>
+  <line x1="634" y1="122" x2="748" y2="122" stroke="#059669" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="692" y="110" text-anchor="middle" class="lbl" fill="#059669">libvirt Unix Socket</text>
+  <line x1="634" y1="168" x2="748" y2="168" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+  <text x="692" y="186" text-anchor="middle" class="lbl" fill="#7c3aed">VNC 127.0.0.1</text>
+  <rect x="756" y="72" width="236" height="142" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" filter="url(#shadow)"/>
+  <rect x="756" y="72" width="236" height="4" rx="2" fill="#059669"/>
+  <text x="770" y="98" class="box-t">Host KVM / libvirt</text>
+  <rect x="926" y="84" width="54" height="20" rx="10" fill="#059669" fill-opacity="0.12"/>
+  <text x="953.0" y="97.5" text-anchor="middle" class="chip" fill="#059669">Native</text>
+  <text x="770" y="120" class="box-s">QEMU/KVM Hardware Accel</text>
+  <text x="770" y="139" class="box-s">Cloud-Init / OVMF / swtpm</text>
+  <text x="770" y="158" class="box-s">NAT / Bridges &amp; iptables</text>
+  <text x="770" y="177" class="box-s">QCOW2 Multi-Pool Storage</text>
   <rect x="28" y="232" width="964" height="34" rx="8" fill="#f1f5f9" stroke="#e2e8f0"/>
   <text x="510" y="253" text-anchor="middle" class="box-s" fill="#334155">Security Boundary: No standalone public admin port · VNC binds strictly to 127.0.0.1 · SSH port 22 guarded against DNAT lockout</text>
 
