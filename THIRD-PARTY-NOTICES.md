@@ -9,7 +9,7 @@ GM VM incorporates the following third-party open-source software components. Ea
 | Package | Version | License | Upstream |
 | :--- | :--- | :--- | :--- |
 | `github.com/digitalocean/go-libvirt` | `v0.0.0-20261013` | Apache-2.0 | https://github.com/digitalocean/go-libvirt |
-| `libvirt.org/go/libvirtxml` | `v1.12010.0` | Apache-2.0 | https://gitlab.com/libvirt/libvirt-go-xml-module |
+| `libvirt.org/go/libvirtxml` | `v1.12010.0` | MIT | https://gitlab.com/libvirt/libvirt-go-xml-module |
 | `modernc.org/sqlite` | `v1.36.1` | BSD-3-Clause | https://gitlab.com/cznic/sqlite |
 | `modernc.org/libc` / `mathutil` / `memory` | `v1.61.13` | BSD-3-Clause | https://gitlab.com/cznic/libc |
 | `github.com/gorilla/websocket` | `v1.5.3` | BSD-2-Clause | https://github.com/gorilla/websocket |
